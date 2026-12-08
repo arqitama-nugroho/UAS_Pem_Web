@@ -9,7 +9,7 @@ The browser only connects to the frontend. PostgreSQL is reachable only over the
 
 ## Run locally
 
-With Docker running, execute `bash setup.sh` from the repository. On Windows, use WSL or Git Bash with Docker Desktop. The script creates `.env` with fresh secrets if needed, synchronizes the database app role, builds and starts the services, then waits for both healthchecks. Open the ready URL it prints (by default, `http://localhost:8080`).
+With Docker running, execute `bash setup.sh` from the repository. In Windows PowerShell, run `bash .\setup.sh` using WSL or Git Bash with Docker Desktop available. Shell scripts are kept with LF line endings so Bash can run them on Windows. The script creates `.env` with fresh secrets if needed, synchronizes the database app role, builds and starts the services, then waits for both healthchecks. Open the ready URL it prints (by default, `http://localhost:8080`).
 
 The script preserves an existing `.env` and database volume. You can optionally set `ADMIN_EMAIL` and a unique, strong `ADMIN_PASSWORD` in `.env` before running it. `.env.example` is a public template; `.env` contains local secrets and should be kept private.
 
