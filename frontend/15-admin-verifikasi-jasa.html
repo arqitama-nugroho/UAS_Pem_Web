@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · Verifikasi Jasa — Surpin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand">
+          <a href="beranda.html" class="brand">Surpin</a>
+          <span class="badge badge-green">Admin</span>
+        </div>
+        <nav class="admin-nav">
+          <a href="14-admin-verifikasi-akun.html" class="admin-nav-item">Verifikasi Akun (12)</a>
+          <a href="15-admin-verifikasi-jasa.html" class="admin-nav-item active">Verifikasi Jasa (4)</a>
+          <a href="16-admin-laporan-sengketa.html" class="admin-nav-item">Laporan & Sengketa (3)</a>
+        </nav>
+      </div>
+      <a href="beranda.html" class="admin-nav-item">Keluar</a>
+    </aside>
+    <main class="admin-main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Verifikasi Jasa</h1>
+          <p class="page-subtitle">Tinjau detail dan kelayakan jasa sebelum dipublikasikan.</p>
+        </div>
+        <span class="badge badge-amber">4 MENUNGGU</span>
+      </div>
+      <div class="admin-kpi-grid">
+        <div class="kpi-card" style="background-color:var(--bg-amber-soft);"><small>Menunggu</small><div class="num">4</div></div>
+        <div class="kpi-card" style="background-color:var(--bg-teal-soft);"><small>Disetujui hari ini</small><div class="num">6</div></div>
+        <div class="kpi-card" style="background-color:#eef1f0;"><small>Perlu revisi</small><div class="num">2</div></div>
+      </div>
+      <div class="card" style="margin-bottom:22px;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Nama jasa</th><th>Penyedia</th><th>Kategori</th><th>Diajukan</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+          <tbody>
+            <tr class="selected"><td><strong>Desain poster acara</strong></td><td>Rania Putri</td><td>Desain</td><td>18 Nov 2026</td><td><span class="badge badge-amber">MENUNGGU</span></td><td style="text-align:right;"><button class="btn btn-outline btn-sm" type="button">Tinjau</button></td></tr>
+            <tr><td><strong>Fotografi wisuda</strong></td><td>Fajar Ramadhan</td><td>Fotografi</td><td>17 Nov 2026</td><td><span class="badge badge-amber">MENUNGGU</span></td><td style="text-align:right;"><button class="btn btn-outline btn-sm" type="button">Tinjau</button></td></tr>
+            <tr><td><strong>Jasa ketik dan layout</strong></td><td>Melati A.</td><td>Akademik</td><td>16 Nov 2026</td><td><span class="badge badge-amber">MENUNGGU</span></td><td style="text-align:right;"><button class="btn btn-outline btn-sm" type="button">Tinjau</button></td></tr>
+            <tr><td><strong>Editing video pendek</strong></td><td>Rizky H.</td><td>Video</td><td>15 Nov 2026</td><td><span class="badge badge-amber">MENUNGGU</span></td><td style="text-align:right;"><button class="btn btn-outline btn-sm" type="button">Tinjau</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section class="card" style="padding:22px 24px;">
+        <div class="page-header">
+          <div><h2 style="font-size:17px;">Detail · Desain poster acara</h2><p class="page-subtitle">Diajukan oleh Rania Putri · 18 Nov 2026</p></div>
+          <span class="badge badge-amber">MENUNGGU</span>
+        </div>
+        <div class="detail-grid-right">
+          <div>
+            <h3 class="card-title">Poster acara kampus</h3>
+            <p class="muted-copy" style="margin:8px 0 16px;">Membantu membuat desain poster digital untuk acara organisasi, seminar, dan kegiatan kampus.</p>
+            <div class="spec-list">
+              <div class="spec-row"><span>Kategori</span><span>Desain grafis</span></div>
+              <div class="spec-row"><span>Estimasi pengerjaan</span><span>2–3 hari</span></div>
+              <div class="spec-row"><span>Revisi</span><span>2 kali</span></div>
+              <div class="spec-row"><span>Portofolio</span><span>3 contoh karya</span></div>
+            </div>
+          </div>
+          <aside class="card detail-sidebar-card">
+            <span class="badge badge-green">PENYEDIA TERVERIFIKASI</span>
+            <h3 style="margin:12px 0 4px;">Rania Putri</h3>
+            <p class="muted-copy">Mahasiswa · Bergabung sejak 2025</p>
+            <div class="price-row">Harga mulai dari <strong>Rp50.000</strong></div>
+            <div class="form-actions">
+              <button class="btn btn-danger-soft" type="button">Minta revisi</button>
+              <a href="09-katalog-jasa.html" class="btn btn-primary">Setujui jasa</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

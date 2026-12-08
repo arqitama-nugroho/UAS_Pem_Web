@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — Surpin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">Surpin</a>
+      <div class="nav-actions"><a href="03-daftar-otp.html" class="btn btn-primary btn-sm">Buat akun</a></div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="auth-layout">
+      <section class="auth-intro">
+        <span class="eyebrow">Selamat datang kembali</span>
+        <h1>Temukan yang kamu butuhkan bersama Surpin.</h1>
+        <p>Masuk untuk mengelola request, penawaran, dan transaksi komunitasmu.</p>
+        <div class="section-links"><a href="beranda.html" class="text-link">← Kembali ke Beranda</a></div>
+      </section>
+      <section class="card auth-card">
+        <h2>Masuk ke akun</h2>
+        <form action="05-papan-request.html">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" class="form-control" placeholder="nama@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Kata sandi</label>
+            <input id="password" name="password" type="password" class="form-control" placeholder="Masukkan kata sandi" required>
+          </div>
+          <div class="status-row">
+            <label><input type="checkbox" name="remember"> Ingat saya</label>
+            <a href="03-daftar-otp.html" class="text-link">Lupa kata sandi?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" style="margin-top:18px;">Masuk</button>
+        </form>
+        <p class="auth-switch">Belum punya akun? <a href="03-daftar-otp.html">Daftar sekarang</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

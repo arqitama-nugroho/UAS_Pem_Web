@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Identitas — Surpin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">Surpin</a>
+      <div class="nav-actions"><a href="02-masuk.html" class="btn btn-outline btn-sm">Keluar</a></div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Verifikasi Identitas</h1>
+        <p class="page-subtitle">Lengkapi data dan dokumen untuk menjaga keamanan komunitas Surpin.</p>
+      </div>
+      <span class="badge badge-amber">MENUNGGU VERIFIKASI</span>
+    </div>
+    <div class="info-banner" style="margin-bottom:20px;">
+      <span aria-hidden="true">ⓘ</span>
+      <span>Pastikan foto dokumen jelas, tidak terpotong, dan sesuai dengan data yang kamu masukkan. Dokumen hanya digunakan untuk verifikasi akun.</span>
+    </div>
+    <section class="card form-card" style="max-width:760px;">
+      <form action="05-papan-request.html">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="nik">Nomor Induk Kependudukan (NIK)</label>
+            <input id="nik" name="nik" class="form-control" inputmode="numeric" maxlength="16" placeholder="16 digit NIK" required>
+          </div>
+          <div class="form-group">
+            <label for="jenis-pengguna">Jenis pengguna</label>
+            <select id="jenis-pengguna" name="jenis_pengguna" class="form-control" required>
+              <option value="">Pilih jenis pengguna</option>
+              <option>Mahasiswa</option>
+              <option>Umum</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ktp">Foto KTP</label>
+          <label class="upload-zone" for="ktp">
+            <input id="ktp" name="ktp" type="file" accept="image/*" hidden>
+            <span aria-hidden="true">＋</span>
+            <p>Unggah foto KTP</p>
+            <small>JPG atau PNG · Maksimal 5 MB</small>
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="selfie">Selfie sambil memegang KTP</label>
+          <label class="upload-zone" for="selfie">
+            <input id="selfie" name="selfie" type="file" accept="image/*" hidden>
+            <span aria-hidden="true">＋</span>
+            <p>Unggah foto selfie</p>
+            <small>Wajah dan KTP terlihat jelas</small>
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="ktm">Kartu tanda mahasiswa <span class="muted-copy">(opsional)</span></label>
+          <label class="upload-zone" for="ktm">
+            <input id="ktm" name="ktm" type="file" accept="image/*,.pdf" hidden>
+            <span aria-hidden="true">＋</span>
+            <p>Unggah KTM atau kartu identitas kampus</p>
+            <small>Untuk pengguna berstatus mahasiswa</small>
+          </label>
+        </div>
+        <div class="form-actions">
+          <a href="beranda.html" class="btn btn-outline">Nanti saja</a>
+          <button type="submit" class="btn btn-primary">Kirim untuk verifikasi</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · Laporan & Sengketa — Surpin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand">
+          <a href="beranda.html" class="brand">Surpin</a>
+          <span class="badge badge-green">Admin</span>
+        </div>
+        <nav class="admin-nav">
+          <a href="14-admin-verifikasi-akun.html" class="admin-nav-item">Verifikasi Akun (12)</a>
+          <a href="15-admin-verifikasi-jasa.html" class="admin-nav-item">Verifikasi Jasa (4)</a>
+          <a href="16-admin-laporan-sengketa.html" class="admin-nav-item active">Laporan & Sengketa (3)</a>
+        </nav>
+      </div>
+      <a href="beranda.html" class="admin-nav-item">Keluar</a>
+    </aside>
+    <main class="admin-main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Laporan & Sengketa</h1>
+          <p class="page-subtitle">Tinjau laporan komunitas dan bantu menyelesaikan masalah transaksi.</p>
+        </div>
+        <span class="badge badge-red">3 PERLU TINDAKAN</span>
+      </div>
+      <div class="admin-kpi-grid">
+        <div class="kpi-card" style="background-color:var(--bg-red-soft);"><small>Belum ditangani</small><div class="num">3</div></div>
+        <div class="kpi-card" style="background-color:var(--bg-amber-soft);"><small>Dalam pemeriksaan</small><div class="num">5</div></div>
+        <div class="kpi-card" style="background-color:var(--bg-teal-soft);"><small>Selesai bulan ini</small><div class="num">18</div></div>
+      </div>
+      <div class="card" style="margin-bottom:22px;overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Laporan</th><th>Pelapor</th><th>Jenis</th><th>Tanggal</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+          <tbody>
+            <tr class="selected"><td><strong>Barang tidak sesuai kesepakatan</strong></td><td>Nadia P.</td><td>Sengketa transaksi</td><td>19 Nov 2026</td><td><span class="badge badge-red">BARU</span></td><td style="text-align:right;"><button class="btn btn-outline btn-sm" type="button">Tinjau</button></td></tr>
+            <tr><td><strong>Pengguna tidak hadir saat serah terima</strong></td><td>Yoga S.</td><td>Laporan pengguna</td><td>18 Nov 2026</td><td><span class="badge badge-amber">DIPERIKSA</span></td><td style="text-align:right;"><button class="btn btn-outline btn-sm" type="button">Tinjau</button></td></tr>
+            <tr><td><strong>Jasa tidak selesai sesuai jadwal</strong></td><td>Amira K.</td><td>Sengketa transaksi</td><td>17 Nov 2026</td><td><span class="badge badge-amber">DIPERIKSA</span></td><td style="text-align:right;"><button class="btn btn-outline btn-sm" type="button">Tinjau</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section class="card" style="padding:22px 24px;">
+        <div class="page-header">
+          <div><h2 style="font-size:17px;">Detail · Barang tidak sesuai kesepakatan</h2><p class="page-subtitle">Laporan #SP-2026-031 · 19 Nov 2026</p></div>
+          <span class="badge badge-red">BARU</span>
+        </div>
+        <div class="detail-grid-right">
+          <div>
+            <div class="info-banner"><span aria-hidden="true">!</span><span>Pelapor menyebut kondisi barang berbeda dari foto dan deskripsi pada request.</span></div>
+            <div class="spec-list" style="margin-top:16px;">
+              <div class="spec-row"><span>Pelapor</span><span>Nadia P.</span></div>
+              <div class="spec-row"><span>Pihak terkait</span><span>Bagas W.</span></div>
+              <div class="spec-row"><span>Jenis</span><span>Sengketa peminjaman</span></div>
+              <div class="spec-row"><span>Transaksi</span><a class="text-link" href="13-transaksi-saya.html">Lihat transaksi</a></div>
+            </div>
+            <div class="form-group" style="margin-top:16px;">
+              <label for="catatan-admin">Catatan pemeriksaan</label>
+              <textarea id="catatan-admin" class="form-control" placeholder="Tulis ringkasan tindak lanjut..."></textarea>
+            </div>
+          </div>
+          <aside class="card detail-sidebar-card">
+            <h3 class="card-title">Tindakan</h3>
+            <p class="muted-copy" style="margin:6px 0 16px;">Hubungi pihak terkait dan catat hasil pemeriksaan sebelum menutup laporan.</p>
+            <div class="form-group">
+              <label for="status-laporan">Status laporan</label>
+              <select id="status-laporan" class="form-control">
+                <option>Baru</option><option>Dalam pemeriksaan</option><option>Selesai</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary btn-full">Simpan tindak lanjut</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

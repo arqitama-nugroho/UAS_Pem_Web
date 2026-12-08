@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Pengguna — Pram — Surpin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">Surpin</a>
+      <nav class="nav-links">
+        <a href="05-papan-request.html" class="nav-link ">Papan Request</a>
+        <a href="09-katalog-jasa.html" class="nav-link ">Katalog Jasa</a>
+        <a href="13-transaksi-saya.html" class="nav-link ">Transaksi Saya</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="08-buat-request.html" class="btn btn-primary btn-sm">Buat Request</a>
+        <a href="12-profil-pengguna.html" class="avatar-btn" title="Profil Saya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="profile-banner">
+      <div style="display:flex;align-items:center;gap:18px;">
+        <div class="profile-avatar-lg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div>
+          <h1 class="page-title" style="font-size:21px;">Pram</h1>
+          <div style="display:flex;align-items:center;gap:8px;margin:4px 0;">
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi KTP</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Mahasiswa</span>
+          </div>
+          <p class="page-subtitle">Bergabung sejak Agustus 2026 · Jakarta</p>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm">Laporkan</button>
+    </div>
+
+    <div class="stat-grid-4">
+      <div class="card stat-card-lg">
+        <div class="label">Skor kepercayaan</div>
+        <div class="val">115</div>
+        <div class="sub">Dipakai untuk rekomendasi tawaran</div>
+      </div>
+      <div class="card stat-card-lg">
+        <div class="label">Rating rata-rata</div>
+        <div class="val">4.5</div>
+        <div class="sub">Dari 10 ulasan</div>
+      </div>
+      <div class="card stat-card-lg">
+        <div class="label">Transaksi selesai</div>
+        <div class="val">10</div>
+        <div class="sub">Barang dan jasa</div>
+      </div>
+      <div class="card stat-card-lg">
+        <div class="label">Keterlambatan</div>
+        <div class="val">1 kali</div>
+        <div class="sub">Tercatat otomatis oleh sistem</div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="ulasan">Ulasan (10)</button>
+      <button class="tab-btn" data-tab="request">Request (2)</button>
+      <button class="tab-btn" data-tab="jasa">Jasa (1)</button>
+    </div>
+
+    <div data-tab-panel="ulasan">
+      <div class="review-item">
+        <span class="mini-avatar" style="width:32px;height:32px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+            <strong>Parel</strong> <span><svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 5.0</span> <span style="color:var(--text-muted);font-size:12px;">12 Nov 2026</span>
+          </div>
+          <p style="color:var(--text-secondary);margin-top:3px;">Barang sesuai foto, serah terima tepat waktu di gedung FIK. Komunikasi lewat WhatsApp juga cepat.</p>
+        </div>
+      </div>
+      <div class="review-item">
+        <span class="mini-avatar" style="width:32px;height:32px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+            <strong>Salsa</strong> <span><svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.5</span> <span style="color:var(--text-muted);font-size:12px;">3 Nov 2026</span>
+          </div>
+          <p style="color:var(--text-secondary);margin-top:3px;">Hasil editnya rapi dan sesuai brief. Revisi kecil langsung dikerjakan di hari yang sama.</p>
+        </div>
+      </div>
+      <div class="review-item">
+        <span class="mini-avatar" style="width:32px;height:32px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+            <strong>Bima</strong> <span><svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.0</span> <span style="color:var(--text-muted);font-size:12px;">28 Okt 2026</span>
+          </div>
+          <p style="color:var(--text-secondary);margin-top:3px;">Overall oke, hanya telat satu hari dari tenggat yang disepakati, tapi sudah dikabari sebelumnya.</p>
+        </div>
+      </div>
+    </div>
+
+    <div data-tab-panel="request" style="display:none;">
+      <p class="page-subtitle">Daftar request aktif milik Pram akan tampil di sini.</p>
+    </div>
+
+    <div data-tab-panel="jasa" style="display:none;">
+      <p class="page-subtitle">Daftar jasa yang ditawarkan Pram akan tampil di sini.</p>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="beranda.html" class="brand" style="font-size:16px;">Surpin</a>
+      <div>© 2026 Surpin · Project Praktikum Pemrograman Web &nbsp;|&nbsp; <a href="14-admin-verifikasi-akun.html" style="color:var(--primary);">Panel Admin</a></div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

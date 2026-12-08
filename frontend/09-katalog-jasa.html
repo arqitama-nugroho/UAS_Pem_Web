@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Jasa — Surpin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">Surpin</a>
+      <nav class="nav-links">
+        <a href="05-papan-request.html" class="nav-link ">Papan Request</a>
+        <a href="09-katalog-jasa.html" class="nav-link active">Katalog Jasa</a>
+        <a href="13-transaksi-saya.html" class="nav-link ">Transaksi Saya</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="08-buat-request.html" class="btn btn-primary btn-sm">Buat Request</a>
+        <a href="12-profil-pengguna.html" class="avatar-btn" title="Profil Saya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Katalog Jasa</h1>
+        <p class="page-subtitle">Jasa dari pengguna terverifikasi. Pembayaran dilakukan langsung di luar Surpin.</p>
+      </div>
+      <a href="11-daftarkan-jasa.html" class="btn btn-primary">Daftarkan Jasa</a>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Cari jasa, misalnya edit video..." />
+      </div>
+      <div class="filter-group">
+        <label>Kategori</label>
+        <select class="filter-select">
+          <option>Semua kategori</option>
+          <option>Desain</option>
+          <option>Video & Foto</option>
+          <option>Les & Mentoring</option>
+          <option>Pemrograman</option>
+          <option>Penulisan</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Urutkan</label>
+        <select class="filter-select">
+          <option>Rating tertinggi</option>
+          <option>Harga terendah</option>
+          <option>Ulasan terbanyak</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chip-row">
+      <button class="chip active">Semua</button>
+      <button class="chip">Desain</button>
+      <button class="chip">Video & Foto</button>
+      <button class="chip">Les & Mentoring</button>
+      <button class="chip">Pemrograman</button>
+      <button class="chip">Penulisan</button>
+      <button class="chip">Lainnya</button>
+    </div>
+
+    <div class="grid-3">
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2RjZTdlNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzMGY3NjZlIj5FZGl0IFZpZGVvIFByZXNlbnRhc2k8L3RleHQ+PC9zdmc+" alt="Jasa edit video presentasi" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Jasa edit video presentasi</h3>
+          <div class="service-provider">
+            <span>oleh Rakha</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.8</span> <span class="count">(32 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp50.000</strong></div>
+        </div>
+      </a>
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2YzZTVkOCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzOWM1YTJiIj5EZXNhaW4gUG9zdGVyIEthbXB1czwvdGV4dD48L3N2Zz4=" alt="Desain poster acara kampus" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Desain poster acara kampus</h3>
+          <div class="service-provider">
+            <span>oleh Nafiah</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.9</span> <span class="count">(41 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp35.000</strong></div>
+        </div>
+      </a>
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2UyZWNlOSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzMWQ1YzU1Ij5MZXMgRXhjZWwgJiBTaGVldHM8L3RleHQ+PC9zdmc+" alt="Les Excel & Google Sheets" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Les Excel & Google Sheets</h3>
+          <div class="service-provider">
+            <span>oleh Prama</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.7</span> <span class="count">(18 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp40.000/jam</strong></div>
+        </div>
+      </a>
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2VhZTJkNiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzNmI1MzM1Ij5Gb3RvZ3JhZmkgV2lzdWRhPC90ZXh0Pjwvc3ZnPg==" alt="Fotografi wisuda" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Fotografi wisuda</h3>
+          <div class="service-provider">
+            <span>oleh Jessica</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.9</span> <span class="count">(27 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp150.000</strong></div>
+        </div>
+      </a>
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2RmZTdlYyIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzMmI1NDdlIj5NZW50b3JpbmcgV2ViIERldjwvdGV4dD48L3N2Zz4=" alt="Mentoring dasar pemrograman web" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Mentoring dasar pemrograman web</h3>
+          <div class="service-provider">
+            <span>oleh Dimaz</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.8</span> <span class="count">(12 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp45.000/jam</strong></div>
+        </div>
+      </a>
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2VjZTllMiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzNWU1ODRmIj5Qcm9vZnJlYWRpbmcgSnVybmFsPC90ZXh0Pjwvc3ZnPg==" alt="Proofreading laporan & jurnal" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Proofreading laporan & jurnal</h3>
+          <div class="service-provider">
+            <span>oleh Indira</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.6</span> <span class="count">(9 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp25.000</strong></div>
+        </div>
+      </a>
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2YzZTVkOCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzOWM1YTJiIj5EZXNhaW4gUG9zdGVyIEthbXB1czwvdGV4dD48L3N2Zz4=" alt="Desain slide presentasi" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Desain slide presentasi</h3>
+          <div class="service-provider">
+            <span>oleh Arsyad</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.7</span> <span class="count">(21 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp30.000</strong></div>
+        </div>
+      </a>
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2VhZTJkNiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzNmI1MzM1Ij5Gb3RvZ3JhZmkgV2lzdWRhPC90ZXh0Pjwvc3ZnPg==" alt="Edit foto produk UMKM" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Edit foto produk UMKM</h3>
+          <div class="service-provider">
+            <span>oleh Erastus</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.5</span> <span class="count">(14 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp20.000</strong></div>
+        </div>
+      </a>
+      <a href="10-detail-jasa.html" class="card card-hover service-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2VjZTllMiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzNWU1ODRmIj5Qcm9vZnJlYWRpbmcgSnVybmFsPC90ZXh0Pjwvc3ZnPg==" alt="Les bahasa Inggris (TOEFL)" class="service-thumb" />
+        <div class="service-body">
+          <h3 class="card-title">Les bahasa Inggris (TOEFL)</h3>
+          <div class="service-provider">
+            <span>oleh Ayumei</span>
+            <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+          </div>
+          <div class="rating-row">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#eab308" stroke="#eab308" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>4.8</span> <span class="count">(16 ulasan)</span>
+          </div>
+          <div class="price-row">Mulai dari <strong>Rp60.000/jam</strong></div>
+        </div>
+      </a>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="beranda.html" class="brand" style="font-size:16px;">Surpin</a>
+      <div>© 2026 Surpin · Project Praktikum Pemrograman Web &nbsp;|&nbsp; <a href="14-admin-verifikasi-akun.html" style="color:var(--primary);">Panel Admin</a></div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

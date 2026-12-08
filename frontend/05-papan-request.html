@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papan Request — Surpin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">Surpin</a>
+      <nav class="nav-links">
+        <a href="05-papan-request.html" class="nav-link active">Papan Request</a>
+        <a href="09-katalog-jasa.html" class="nav-link ">Katalog Jasa</a>
+        <a href="13-transaksi-saya.html" class="nav-link ">Transaksi Saya</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="08-buat-request.html" class="btn btn-primary btn-sm">Buat Request</a>
+        <a href="12-profil-pengguna.html" class="avatar-btn" title="Profil Saya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Papan Request</h1>
+        <p class="page-subtitle">Barang yang sedang dibutuhkan pengguna di sekitar kampus.</p>
+      </div>
+      <a href="08-buat-request.html" class="btn btn-primary">Buat Request</a>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Cari nama barang..." />
+      </div>
+      <div class="filter-group">
+        <label>Kategori</label>
+        <select class="filter-select">
+          <option>Semua kategori</option>
+          <option>Perlengkapan acara</option>
+          <option>Elektronik & Kamera</option>
+          <option>Buku & Alat Tulis</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Status</label>
+        <select class="filter-select">
+          <option>Semua status</option>
+          <option>OPEN</option>
+          <option>ADA TAWARAN</option>
+          <option>DISEPAKATI</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Urutkan</label>
+        <select class="filter-select">
+          <option>Terbaru</option>
+          <option>Tenggat terdekat</option>
+          <option>Tawaran terbanyak</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="results-meta">Menampilkan 9 dari 48 request</p>
+
+    <div class="grid-3">
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Pita kuning 2 meter</h3>
+            <span class="badge badge-amber">ADA TAWARAN</span>
+          </div>
+          <p class="card-desc">Butuh untuk dekorasi presentasi tugas akhir hari Jumat...</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 20 Nov 2026</span>
+            <strong>3 tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Parel</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Tripod kamera</h3>
+            <span class="badge badge-amber">ADA TAWARAN</span>
+          </div>
+          <p class="card-desc">Untuk rekaman video profil organisasi, dipakai dua hari...</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 22 Nov 2026</span>
+            <strong>1 tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Salsa</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Kalkulator scientific</h3>
+            <span class="badge badge-green">OPEN</span>
+          </div>
+          <p class="card-desc">Dipinjam untuk UAS Statistika hari Senin pagi.</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 24 Nov 2026</span>
+            <strong>Belum ada tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Bima</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Jas almamater ukuran L</h3>
+            <span class="badge badge-amber">ADA TAWARAN</span>
+          </div>
+          <p class="card-desc">Untuk acara wisuda kakak tingkat, dikembalikan setela...</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 25 Nov 2026</span>
+            <strong>2 tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Indira</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Proyektor mini</h3>
+            <span class="badge badge-green">OPEN</span>
+          </div>
+          <p class="card-desc">Dipakai untuk nonton bareng himpunan, satu malam.</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 26 Nov 2026</span>
+            <strong>Belum ada tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Jeremy</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Buku Basis Data (Elmasri)</h3>
+            <span class="badge badge-blue">DISEPAKATI</span>
+          </div>
+          <p class="card-desc">Untuk belajar UTS, dipinjam seminggu.</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 28 Nov 2026</span>
+            <strong>1 tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Aulia</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Kabel HDMI 5 meter</h3>
+            <span class="badge badge-amber">ADA TAWARAN</span>
+          </div>
+          <p class="card-desc">Untuk presentasi di aula, hanya beberapa jam.</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 19 Nov 2026</span>
+            <strong>4 tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Rafki</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Stand banner</h3>
+            <span class="badge badge-green">OPEN</span>
+          </div>
+          <p class="card-desc">Untuk booth open recruitment KSM, dua hari.</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 30 Nov 2026</span>
+            <strong>Belum ada tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Sekar</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+      <a href="06-detail-request-pemilik.html" class="card card-hover request-card">
+        <div>
+          <div class="request-card-top">
+            <h3 class="card-title">Toga wisuda</h3>
+            <span class="badge badge-amber">ADA TAWARAN</span>
+          </div>
+          <p class="card-desc">Untuk sesi foto angkatan, dikembalikan hari yang sama.</p>
+          <div class="card-meta-line">
+            <span>Butuh sampai 1 Des 2026</span>
+            <strong>2 tawaran</strong>
+          </div>
+        </div>
+        <div class="card-footer-user">
+          <span class="mini-avatar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Tasya</span>
+          <span class="verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> Terverifikasi</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="pagination">
+      <button class="page-btn">Sebelumnya</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">...</button>
+      <button class="page-btn">6</button>
+      <button class="page-btn">Berikutnya</button>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="beranda.html" class="brand" style="font-size:16px;">Surpin</a>
+      <div>© 2026 Surpin · Project Praktikum Pemrograman Web &nbsp;|&nbsp; <a href="14-admin-verifikasi-akun.html" style="color:var(--primary);">Panel Admin</a></div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

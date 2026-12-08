@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transaksi Saya — Surpin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">Surpin</a>
+      <nav class="nav-links">
+        <a href="05-papan-request.html" class="nav-link ">Papan Request</a>
+        <a href="09-katalog-jasa.html" class="nav-link ">Katalog Jasa</a>
+        <a href="13-transaksi-saya.html" class="nav-link active">Transaksi Saya</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="08-buat-request.html" class="btn btn-primary btn-sm">Buat Request</a>
+        <a href="12-profil-pengguna.html" class="avatar-btn" title="Profil Saya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Transaksi Saya</h1>
+        <p class="page-subtitle">Pantau peminjaman barang dan pesanan jasa. Nomor WhatsApp tampil setelah transaksi disepakati.</p>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="pinjam">Saya Pinjam (4)</button>
+      <button class="tab-btn" data-tab="pinjamkan">Saya Pinjamkan (2)</button>
+      <button class="tab-btn" data-tab="jasa">Pesanan Jasa (1)</button>
+    </div>
+
+    <div data-tab-panel="pinjam">
+      <!-- Card 1: DISERAHKAN -->
+      <div class="card tx-card">
+        <div class="tx-header">
+          <div class="tx-item-info">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2U1ZTllYyIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzM2U0YzU5Ij5Ucmlwb2QgS2FtZXJhPC90ZXh0Pjwvc3ZnPg==" alt="Tripod kamera" class="tx-thumb" />
+            <div>
+              <h3 class="card-title">Tripod kamera</h3>
+              <p class="page-subtitle" style="font-size:12.5px;">Dipinjam dari Diandra · Tenggat 22 Nov 2026</p>
+            </div>
+          </div>
+          <span class="badge badge-blue">DISERAHKAN</span>
+        </div>
+
+        <div class="stepper">
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Disepakati</div></div>
+  <div class="step current"><div class="step-dot">2</div><div class="step-label">Diserahkan</div></div>
+  <div class="step "><div class="step-dot">3</div><div class="step-label">Dipinjam</div></div>
+  <div class="step "><div class="step-dot">4</div><div class="step-label">Dikembalikan</div></div>
+  <div class="step "><div class="step-dot">5</div><div class="step-label">Selesai</div></div>
+</div>
+
+        <div class="tx-alert">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Diandra sudah menyerahkan barang dan mengunggah foto. Konfirmasi otomatis dalam <strong>23:59:12</strong>. Setelah itu kamu masih punya 3 hari untuk mengajukan sengketa.</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
+            <button class="btn btn-outline btn-sm">Komplain</button>
+            <button class="btn btn-primary btn-sm">Konfirmasi Diterima</button>
+          </div>
+        </div>
+
+        <div class="tx-actions">
+          <button class="btn btn-outline btn-sm">Hubungi via WhatsApp</button>
+          <button class="btn btn-outline btn-sm">Unggah Foto Bukti</button>
+          <a href="#" class="link-underline">Lihat bukti foto (1)</a>
+        </div>
+      </div>
+
+      <!-- Card 2: DIPINJAM -->
+      <div class="card tx-card">
+        <div class="tx-header">
+          <div class="tx-item-info">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2Y2ZTZiNCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzOGM2ZDFmIj5QaXRhIEt1bmluZyAyIE1ldGVyPC90ZXh0Pjwvc3ZnPg==" alt="Pita kuning 2 meter" class="tx-thumb" />
+            <div>
+              <h3 class="card-title">Pita kuning 2 meter</h3>
+              <p class="page-subtitle" style="font-size:12.5px;">Dipinjam dari Pram · Tenggat 21 Nov 2026 · 6 hari lagi</p>
+            </div>
+          </div>
+          <span class="badge badge-blue">DIPINJAM</span>
+        </div>
+
+        <div class="stepper">
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Disepakati</div></div>
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Diserahkan</div></div>
+  <div class="step current"><div class="step-dot">3</div><div class="step-label">Dipinjam</div></div>
+  <div class="step "><div class="step-dot">4</div><div class="step-label">Dikembalikan</div></div>
+  <div class="step "><div class="step-dot">5</div><div class="step-label">Selesai</div></div>
+</div>
+
+        <div class="tx-actions">
+          <button class="btn btn-outline btn-sm">Hubungi via WhatsApp</button>
+          <button class="btn btn-outline btn-sm">Unggah Foto Bukti</button>
+          <a href="#" class="link-underline">Lihat bukti foto (2)</a>
+        </div>
+      </div>
+
+      <!-- Card 3: TERLAMBAT -->
+      <div class="card tx-card">
+        <div class="tx-header">
+          <div class="tx-item-info">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2U0ZThlNyIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzMmQzNzQ4Ij5LYWxrdWxhdG9yIFNjaWVudGlmaWM8L3RleHQ+PC9zdmc+" alt="Kalkulator scientific" class="tx-thumb" />
+            <div>
+              <h3 class="card-title">Kalkulator scientific</h3>
+              <p class="page-subtitle" style="font-size:12.5px;">Dipinjam dari Bima · Tenggat 13 Nov 2026</p>
+            </div>
+          </div>
+          <span class="badge badge-red">TERLAMBAT</span>
+        </div>
+
+        <div class="stepper">
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Disepakati</div></div>
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Diserahkan</div></div>
+  <div class="step current"><div class="step-dot">3</div><div class="step-label">Dipinjam</div></div>
+  <div class="step "><div class="step-dot">4</div><div class="step-label">Dikembalikan</div></div>
+  <div class="step "><div class="step-dot">5</div><div class="step-label">Selesai</div></div>
+</div>
+
+        <div class="tx-alert danger">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Melewati tenggat 2 hari. Keterlambatan tercatat di profilmu dan memengaruhi skor kepercayaan. Segera kembalikan barang.</span>
+          </div>
+          <button class="btn btn-primary btn-sm" style="flex-shrink:0;">Unggah Foto Pengembalian</button>
+        </div>
+
+        <div class="tx-actions">
+          <button class="btn btn-outline btn-sm">Hubungi via WhatsApp</button>
+          <button class="btn btn-outline btn-sm">Unggah Foto Bukti</button>
+          <a href="#" class="link-underline">Lihat bukti foto (2)</a>
+        </div>
+      </div>
+
+      <!-- Card 4: SELESAI -->
+      <div class="card tx-card">
+        <div class="tx-header">
+          <div class="tx-item-info">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2U4ZTJkNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzNWE0YTM1Ij5CdWt1IEJhc2lzIERhdGE8L3RleHQ+PC9zdmc+" alt="Buku Basis Data" class="tx-thumb" />
+            <div>
+              <h3 class="card-title">Buku Basis Data (Elmasri)</h3>
+              <p class="page-subtitle" style="font-size:12.5px;">Dipinjam dari Aulia · Selesai 10 Nov 2026</p>
+            </div>
+          </div>
+          <span class="badge badge-green">SELESAI</span>
+        </div>
+
+        <div class="stepper">
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Disepakati</div></div>
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Diserahkan</div></div>
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Dipinjam</div></div>
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Dikembalikan</div></div>
+  <div class="step done"><div class="step-dot">✓</div><div class="step-label">Selesai</div></div>
+</div>
+
+        <div class="tx-actions">
+          <button class="btn btn-outline btn-sm">Hubungi via WhatsApp</button>
+          <button class="btn btn-primary btn-sm">Beri Ulasan</button>
+          <a href="#" class="link-underline">Lihat bukti foto (5)</a>
+        </div>
+      </div>
+    </div>
+
+    <div data-tab-panel="pinjamkan" style="display:none;">
+      <p class="page-subtitle">Daftar barang yang sedang kamu pinjamkan ke pengguna lain.</p>
+    </div>
+
+    <div data-tab-panel="jasa" style="display:none;">
+      <p class="page-subtitle">Daftar pesanan jasa aktif dan riwayat pesanan.</p>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="beranda.html" class="brand" style="font-size:16px;">Surpin</a>
+      <div>© 2026 Surpin · Project Praktikum Pemrograman Web &nbsp;|&nbsp; <a href="14-admin-verifikasi-akun.html" style="color:var(--primary);">Panel Admin</a></div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

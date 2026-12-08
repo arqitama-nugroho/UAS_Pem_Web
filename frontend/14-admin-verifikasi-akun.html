@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Verifikasi Akun — Surpin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand">
+          <a href="beranda.html" class="brand">Surpin</a>
+          <span class="badge badge-green">Admin</span>
+        </div>
+        <nav class="admin-nav">
+          <a href="14-admin-verifikasi-akun.html" class="admin-nav-item active">Verifikasi Akun (12)</a>
+          <a href="15-admin-verifikasi-jasa.html" class="admin-nav-item">Verifikasi Jasa (4)</a>
+          <a href="16-admin-laporan-sengketa.html" class="admin-nav-item">Laporan & Sengketa (3)</a>
+        </nav>
+      </div>
+      <a href="beranda.html" class="admin-nav-item">Keluar</a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Verifikasi Akun</h1>
+          <p class="page-subtitle">12 akun menunggu pemeriksaan KTP dan selfie.</p>
+        </div>
+        <div class="search-box" style="max-width:280px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Cari nama atau email..." />
+        </div>
+      </div>
+
+      <div class="admin-kpi-grid">
+        <div class="kpi-card" style="background-color:var(--bg-amber-soft);">
+          <small>Menunggu</small>
+          <div class="num">12</div>
+        </div>
+        <div class="kpi-card" style="background-color:var(--bg-teal-soft);">
+          <small>Disetujui hari ini</small>
+          <div class="num">8</div>
+        </div>
+        <div class="kpi-card" style="background-color:#eef1f0;">
+          <small>Ditolak hari ini</small>
+          <div class="num">1</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px;overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Tanggal Daftar</th>
+              <th>Jenis Pengguna</th>
+              <th>Status</th>
+              <th style="text-align:right;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="selected">
+              <td><strong>Salsa Nabila</strong></td>
+              <td>15 Nov 2026</td>
+              <td>Mahasiswa</td>
+              <td><span class="badge badge-amber">MENUNGGU</span></td>
+              <td style="text-align:right;"><button class="btn btn-outline btn-sm">Tinjau</button></td>
+            </tr>
+            <tr>
+              <td><strong>Budi Santoso</strong></td>
+              <td>15 Nov 2026</td>
+              <td>Umum</td>
+              <td><span class="badge badge-amber">MENUNGGU</span></td>
+              <td style="text-align:right;"><button class="btn btn-outline btn-sm">Tinjau</button></td>
+            </tr>
+            <tr>
+              <td><strong>Tasya Angelica</strong></td>
+              <td>14 Nov 2026</td>
+              <td>Mahasiswa</td>
+              <td><span class="badge badge-amber">MENUNGGU</span></td>
+              <td style="text-align:right;"><button class="btn btn-outline btn-sm">Tinjau</button></td>
+            </tr>
+            <tr>
+              <td><strong>Rafki Aulia</strong></td>
+              <td>14 Nov 2026</td>
+              <td>Mahasiswa</td>
+              <td><span class="badge badge-amber">MENUNGGU</span></td>
+              <td style="text-align:right;"><button class="btn btn-outline btn-sm">Tinjau</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="padding:22px 24px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="font-size:17px;font-weight:700;">Detail · Salsa Nabila</h2>
+          <span class="badge badge-amber">MENUNGGU</span>
+        </div>
+
+        <div class="kyc-detail-grid">
+          <div>
+            <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px;">Foto KTP</div>
+            <div class="kyc-doc-box">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2Q4ZWJlOSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzMGY3NjZlIj5JTFVTVFJBU0kgRk9UTyBLVFA8L3RleHQ+PC9zdmc+" alt="Foto KTP" />
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:6px;">Selfie sambil memegang KTP</div>
+            <div class="kyc-doc-box">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgNDAwIDI2MCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiUyM2ViZTRkOCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iJTIzN2M1YzM4Ij5JTFVTVFJBU0kgU0VMRklFIEtUUDwvdGV4dD48L3N2Zz4=" alt="Selfie KTP" />
+            </div>
+          </div>
+
+          <div class="spec-list" style="border:none;padding-top:22px;">
+            <div class="spec-row"><span>NIK</span><span>3174********0001</span></div>
+            <div class="spec-row"><span>Email</span><span>salsa@email.com</span></div>
+            <div class="spec-row"><span>WhatsApp</span><span>0812****7890</span></div>
+            <div class="spec-row"><span>Jenis pengguna</span><span>Mahasiswa</span></div>
+            <div class="spec-row"><span>KTM</span><span>Terlampir</span></div>
+            <div class="spec-row"><span>Cek NIK ganda</span><span>Tidak ditemukan</span></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Alasan (wajib jika ditolak)</label>
+          <textarea class="form-control" style="min-height:74px;" placeholder="Contoh: foto KTP buram, wajah tidak terlihat jelas"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-danger-soft">Tolak</button>
+          <button class="btn btn-primary">Setujui Akun</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
