@@ -36,7 +36,7 @@ Keep the desired `POSTGRES_APP_PASSWORD` in `.env`, then refresh the database co
 
 ```powershell
 docker compose up -d --force-recreate postgres
-docker compose exec -T postgres sh /docker-entrypoint-initdb.d/00-create-app-user.sh
+docker compose exec -T postgres sh -c 'psql --set=ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --file /docker-entrypoint-initdb.d/00-create-app-user.sql'
 docker compose up -d --force-recreate frontend
 ```
 

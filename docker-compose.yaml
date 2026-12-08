@@ -51,11 +51,9 @@ services:
       POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./db/create-app-user.sh:/docker-entrypoint-initdb.d/00-create-app-user.sh:ro
-      - ./db/create-app-user.sql:/tmp/create-app-user.sql:ro
+      - ./db/create-app-user.sql:/docker-entrypoint-initdb.d/00-create-app-user.sql:ro
       - ./db/surpin.sql:/docker-entrypoint-initdb.d/01-surpin.sql:ro
-      - ./db/grant-app-access.sh:/docker-entrypoint-initdb.d/02-grant-app-access.sh:ro
-      - ./db/grant-app-access.sql:/tmp/grant-app-access.sql:ro
+      - ./db/grant-app-access.sql:/docker-entrypoint-initdb.d/02-grant-app-access.sql:ro
     networks:
       - database
     restart: unless-stopped
