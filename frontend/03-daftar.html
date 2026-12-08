@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar — Surpin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">Surpin</a>
+      <div class="nav-actions"><a href="02-masuk.html" class="btn btn-outline btn-sm">Sudah punya akun?</a></div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="auth-layout">
+      <section class="auth-intro">
+        <span class="eyebrow">Bergabung dengan Surpin</span>
+        <h1>Satu akun untuk berbagi dan menemukan.</h1>
+        <p>Buat akun dengan nama, email, dan kata sandi. Setelah itu kamu bisa langsung masuk dan menjelajahi Surpin.</p>
+        <div class="status-row"><span>1. Isi data akun</span><span class="badge badge-green">2. Langsung masuk</span></div>
+        <div class="status-row"><span>Data email</span><span class="muted-copy">Tidak diverifikasi</span></div>
+      </section>
+      <section class="card auth-card">
+        <h2>Buat akun baru</h2>
+        <p id="auth-message" role="alert" aria-live="polite" hidden></p>
+        <form id="register-form" data-auth-form method="post" action="/api/register">
+          <input type="hidden" name="_csrf" value="">
+          <div class="form-group">
+            <label for="nama">Nama lengkap</label>
+            <input id="nama" name="nama" type="text" class="form-control" minlength="2" maxlength="80" autocomplete="name" placeholder="Nama lengkap" required>
+          </div>
+          <div class="form-group">
+            <label for="email-daftar">Email</label>
+            <input id="email-daftar" name="email" type="email" class="form-control" autocomplete="email" maxlength="254" placeholder="nama@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password-baru">Kata sandi</label>
+            <input id="password-baru" name="password" type="password" class="form-control" minlength="8" maxlength="72" autocomplete="new-password" required>
+            <small class="muted-copy">Gunakan setidaknya 8 karakter. Jangan gunakan kata sandi dari akun lain.</small>
+          </div>
+          <div class="form-group">
+            <label for="password-ulang">Ulangi kata sandi</label>
+            <input id="password-ulang" name="password_confirmation" type="password" class="form-control" minlength="8" maxlength="72" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Buat akun dan masuk</button>
+        </form>
+        <p class="auth-switch">Sudah punya akun? <a href="02-masuk.html">Masuk</a></p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

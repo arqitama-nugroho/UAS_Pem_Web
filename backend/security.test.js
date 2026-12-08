@@ -6,6 +6,7 @@ const { Readable } = require('node:stream');
 const {
   createRateLimiter,
   normalizeEmail,
+  originIsValid,
   parseCookies,
   passwordError,
   readForm,
@@ -20,6 +21,9 @@ test('normalizes valid emails and rejects malformed values', () => {
 
 test('enforces bcrypt-safe password byte limits', () => {
   assert.equal(passwordError('short'), 'too_short');
+  assert.equal(passwordError('1234567'), 'too_short');
+  assert.equal(passwordError('12345678'), null);
+  assert.equal(passwordError('é'.repeat(8)), null);
   assert.equal(passwordError('long-enough-password'), null);
   assert.equal(passwordError('é'.repeat(37)), 'too_long');
 });
@@ -28,6 +32,20 @@ test('compares CSRF values without accepting different values', () => {
   assert.equal(safeEqual('token-value', 'token-value'), true);
   assert.equal(safeEqual('token-value', 'another-token'), false);
   assert.equal(safeEqual(undefined, 'token-value'), false);
+});
+
+test('accepts configured origin and local loopback aliases only in development', () => {
+  const request = (origin, fetchSite = 'same-origin') => ({
+    headers: { origin, 'sec-fetch-site': fetchSite },
+  });
+  const configured = 'http://localhost:8080';
+  assert.equal(originIsValid(request(configured), configured), true);
+  assert.equal(originIsValid(request('http://127.0.0.1:8080', 'cross-site'), configured, true), true);
+  assert.equal(originIsValid(request('http://[::1]:8080', 'same-site'), configured, true), true);
+  assert.equal(originIsValid(request('http://127.0.0.1:8080'), configured), false);
+  assert.equal(originIsValid(request('http://127.0.0.1:8081'), configured, true), false);
+  assert.equal(originIsValid(request('https://localhost:8080'), configured, true), false);
+  assert.equal(originIsValid(request('http://localhost:8080', 'cross-site'), configured), false);
 });
 
 test('parses cookies without overwriting duplicate names', () => {

@@ -5,16 +5,14 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {
   createHash,
-  createHmac,
   randomBytes,
-  randomInt,
 } = require('node:crypto');
 const bcrypt = require('bcryptjs');
-const nodemailer = require('nodemailer');
 const { Pool } = require('pg');
 const {
   createRateLimiter,
   normalizeEmail,
+  originIsValid,
   parseCookies,
   passwordError,
   readForm,
@@ -60,7 +58,6 @@ const contentTypes = {
 const cookieNames = {
   csrf: cookieSecure ? '__Host-surpin_csrf' : 'surpin_csrf',
   session: cookieSecure ? '__Host-surpin_session' : 'surpin_session',
-  pending: cookieSecure ? '__Host-surpin_pending' : 'surpin_pending',
 };
 
 if (Buffer.byteLength(appSecret, 'utf8') < 32 || appSecret.includes('replace-with')) {
@@ -88,43 +85,14 @@ const pool = new Pool({
   idleTimeoutMillis: 30000,
 });
 
-const smtpHost = process.env.SMTP_HOST;
-const smtpFrom = process.env.SMTP_FROM;
-const smtpUser = process.env.SMTP_USER;
-const smtpPassword = process.env.SMTP_PASSWORD;
-if ((smtpHost || smtpFrom) && !(smtpHost && smtpFrom)) {
-  throw new Error('SMTP_HOST and SMTP_FROM must both be set to enable email verification.');
-}
-if ((smtpUser && !smtpPassword) || (!smtpUser && smtpPassword)) {
-  throw new Error('SMTP_USER and SMTP_PASSWORD must either both be set or both be empty.');
-}
-const mailer = smtpHost && smtpFrom
-  ? nodemailer.createTransport({
-      host: smtpHost,
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: process.env.SMTP_SECURE === 'true',
-      requireTLS: process.env.SMTP_SECURE !== 'true',
-      auth: smtpUser ? { user: smtpUser, pass: smtpPassword } : undefined,
-      connectionTimeout: 5000,
-      greetingTimeout: 5000,
-      socketTimeout: 10000,
-    })
-  : null;
-
 const loginLimiter = createRateLimiter(8, 15 * 60 * 1000);
 const loginIpLimiter = createRateLimiter(40, 15 * 60 * 1000);
 const registrationLimiter = createRateLimiter(3, 60 * 60 * 1000);
 const registrationIpLimiter = createRateLimiter(12, 60 * 60 * 1000);
-const otpLimiter = createRateLimiter(5, 15 * 60 * 1000);
-const otpIpLimiter = createRateLimiter(20, 15 * 60 * 1000);
 const dummyPasswordHashPromise = bcrypt.hash(randomBytes(32).toString('hex'), 12);
 
 function hash(value) {
   return createHash('sha256').update(value).digest('hex');
-}
-
-function otpDigest(email, otp) {
-  return createHmac('sha256', appSecret).update(`${email}\0${otp}`).digest('hex');
 }
 
 function appendCookie(res, name, value, { httpOnly = false, sameSite = 'Lax', maxAge = 3600 } = {}) {
@@ -192,25 +160,9 @@ function clearSessionCookie(res) {
   clearCookie(res, cookieNames.session, { httpOnly: true, sameSite: 'Lax' });
 }
 
-function setPendingCookie(res, token) {
-  appendCookie(res, cookieNames.pending, token, {
-    httpOnly: true,
-    sameSite: 'Strict',
-    maxAge: 10 * 60,
-  });
-}
-
-function clearPendingCookie(res) {
-  clearCookie(res, cookieNames.pending, { httpOnly: true, sameSite: 'Strict' });
-}
-
-function originIsValid(req) {
-  return req.headers.origin === appOrigin && (!req.headers['sec-fetch-site'] || req.headers['sec-fetch-site'] === 'same-origin');
-}
-
 function csrfIsValid(req, body) {
   const cookieToken = requestCookies(req)[cookieNames.csrf];
-  return originIsValid(req) && safeEqual(cookieToken, body._csrf);
+  return originIsValid(req, appOrigin, !cookieSecure) && safeEqual(cookieToken, body._csrf);
 }
 
 function clientAddress(req) {
@@ -225,7 +177,7 @@ async function findSession(req) {
        FROM auth_sessions s
        JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = $1 AND s.expires_at > now()
-        AND u.email_verified = true AND u.status_akun <> 'diblokir'`,
+        AND u.status_akun <> 'diblokir'`,
     [hash(token)],
   );
   return result.rows[0] || null;
@@ -242,7 +194,7 @@ async function createSession(userId) {
 }
 
 async function validatePost(req, res) {
-  if (!originIsValid(req)) {
+  if (!originIsValid(req, appOrigin, !cookieSecure)) {
     sendText(res, 403, 'Request origin rejected.');
     return null;
   }
@@ -272,14 +224,13 @@ async function handleLogin(req, res) {
 
   const result = email
     ? await pool.query(
-        'SELECT id, password_hash, email_verified, status_akun FROM users WHERE lower(email) = $1',
+        'SELECT id, password_hash, status_akun FROM users WHERE lower(email) = $1',
         [email],
       )
     : { rows: [] };
   const user = result.rows[0];
   const passwordMatches = await bcrypt.compare(password, user?.password_hash || await dummyPasswordHashPromise);
-  if (!email || !validPasswordLength || !user || !user.email_verified
-      || user.status_akun === 'diblokir' || !passwordMatches) {
+  if (!email || !validPasswordLength || !user || user.status_akun === 'diblokir' || !passwordMatches) {
     return redirect(res, errorRedirect('/02-masuk.html', 'credentials'));
   }
 
@@ -298,127 +249,40 @@ async function handleRegistration(req, res) {
   const email = normalizeEmail(body.email);
   const displayName = typeof body.nama === 'string' ? body.nama.trim() : '';
   const password = body.password;
-  if (!mailer) {
-    return redirect(res, errorRedirect('/03-daftar-otp.html', 'mail'));
-  }
   if (!email || displayName.length < 2 || displayName.length > 80 || /[\u0000-\u001f\u007f]/.test(displayName)
       || passwordError(password) || password !== body.password_confirmation) {
-    return redirect(res, errorRedirect('/03-daftar-otp.html', 'register'));
+    return redirect(res, errorRedirect('/03-daftar.html', 'register'));
   }
 
   const address = clientAddress(req);
   const key = `${address}:${email}`;
   if (!registrationIpLimiter.consume(address) || !registrationLimiter.consume(key)) {
-    return redirect(res, errorRedirect('/03-daftar-otp.html', 'rate'));
+    return redirect(res, errorRedirect('/03-daftar.html', 'rate'));
   }
 
-  const otp = randomInt(0, 1_000_000).toString().padStart(6, '0');
-  const pendingToken = randomBytes(32).toString('base64url');
   const passwordHash = await bcrypt.hash(password, 12);
+  const sessionToken = randomBytes(32).toString('base64url');
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    await client.query('DELETE FROM pending_registrations WHERE expires_at <= now()');
     await client.query('DELETE FROM auth_sessions WHERE expires_at <= now()');
-    await client.query(
-      `INSERT INTO pending_registrations
-         (email, display_name, password_hash, otp_digest, pending_token_hash, failed_attempts, expires_at)
-       VALUES ($1, $2, $3, $4, $5, 0, now() + interval '10 minutes')
-       ON CONFLICT (email) DO UPDATE SET
-         display_name = EXCLUDED.display_name,
-         password_hash = EXCLUDED.password_hash,
-         otp_digest = EXCLUDED.otp_digest,
-         pending_token_hash = EXCLUDED.pending_token_hash,
-         failed_attempts = 0,
-         expires_at = EXCLUDED.expires_at,
-         created_at = now()`,
-      [email, displayName, passwordHash, otpDigest(email, otp), hash(pendingToken)],
-    );
-    await mailer.sendMail({
-      from: smtpFrom,
-      to: email,
-      subject: 'Kode verifikasi akun Surpin',
-      text: `Kode verifikasi Surpin kamu: ${otp}\nKode berlaku selama 10 menit. Jangan bagikan kode ini kepada siapa pun.`,
-    });
-    await client.query('COMMIT');
-  } catch (error) {
-    await client.query('ROLLBACK');
-    console.error('registration delivery failed:', error.code || 'smtp_error');
-    return redirect(res, errorRedirect('/03-daftar-otp.html', 'mail'));
-  } finally {
-    client.release();
-  }
-  setPendingCookie(res, pendingToken);
-  return redirect(res, '/03-daftar-otp.html?step=verify');
-}
-
-async function handleVerifyEmail(req, res) {
-  const body = await validatePost(req, res);
-  if (!body) return;
-  const pendingToken = requestCookies(req)[cookieNames.pending];
-  if (!pendingToken || !/^[A-Za-z0-9_-]{40,50}$/.test(pendingToken)) {
-    clearPendingCookie(res);
-    return redirect(res, errorRedirect('/03-daftar-otp.html', 'expired'));
-  }
-
-  const limiterKey = `${clientAddress(req)}:${hash(pendingToken)}`;
-  const address = clientAddress(req);
-  if (!otpIpLimiter.consume(address) || !otpLimiter.consume(limiterKey)) {
-    return redirect(res, errorRedirect('/03-daftar-otp.html?step=verify', 'rate'));
-  }
-
-  const client = await pool.connect();
-  let sessionToken;
-  try {
-    await client.query('BEGIN');
     const result = await client.query(
-      `SELECT email, display_name, password_hash, otp_digest, failed_attempts
-         FROM pending_registrations
-        WHERE pending_token_hash = $1 AND expires_at > now()
-        FOR UPDATE`,
-      [hash(pendingToken)],
-    );
-    const pending = result.rows[0];
-    if (!pending || !/^\d{6}$/.test(body.otp || '')
-        || !safeEqual(pending.otp_digest, otpDigest(pending.email, body.otp))) {
-      if (pending) {
-        await client.query(
-          `UPDATE pending_registrations
-              SET failed_attempts = failed_attempts + 1
-            WHERE pending_token_hash = $1`,
-          [hash(pendingToken)],
-        );
-        await client.query(
-          'DELETE FROM pending_registrations WHERE pending_token_hash = $1 AND failed_attempts >= 5',
-          [hash(pendingToken)],
-        );
-      }
-      await client.query('COMMIT');
-      return redirect(res, errorRedirect('/03-daftar-otp.html?step=verify', 'otp'));
-    }
-
-    const inserted = await client.query(
       `INSERT INTO users
-         (email, display_name, nama_lengkap, password_hash, email_verified, role, peran, status_akun)
-       VALUES ($1, $2, $2, $3, true, 'user', 'pengguna', 'menunggu')
-       ON CONFLICT DO NOTHING
+         (email, display_name, nama_lengkap, password_hash, role, peran, status_akun)
+       VALUES ($1, $2, $3, $4, 'user', 'pengguna', 'menunggu')
+       ON CONFLICT (lower(email)) DO NOTHING
        RETURNING id`,
-      [pending.email, pending.display_name, pending.password_hash],
+      [email, displayName, displayName, passwordHash],
     );
-    if (inserted.rowCount !== 1) {
-      await client.query('DELETE FROM pending_registrations WHERE pending_token_hash = $1', [hash(pendingToken)]);
+    if (result.rowCount !== 1) {
       await client.query('COMMIT');
-      clearPendingCookie(res);
-      return redirect(res, errorRedirect('/03-daftar-otp.html', 'register'));
+      return redirect(res, errorRedirect('/03-daftar.html', 'register'));
     }
-
-    sessionToken = randomBytes(32).toString('base64url');
     await client.query(
       `INSERT INTO auth_sessions (user_id, token_hash, expires_at)
        VALUES ($1, $2, now() + interval '12 hours')`,
-      [inserted.rows[0].id, hash(sessionToken)],
+      [result.rows[0].id, hash(sessionToken)],
     );
-    await client.query('DELETE FROM pending_registrations WHERE pending_token_hash = $1', [hash(pendingToken)]);
     await client.query('COMMIT');
   } catch (error) {
     await client.query('ROLLBACK');
@@ -426,14 +290,12 @@ async function handleVerifyEmail(req, res) {
   } finally {
     client.release();
   }
-
   setSessionCookie(res, sessionToken);
   appendCookie(res, cookieNames.csrf, randomBytes(32).toString('base64url'), {
     sameSite: 'Strict',
     maxAge: 12 * 60 * 60,
   });
-  clearPendingCookie(res);
-  return redirect(res, '/04-verifikasi-identitas.html');
+  return redirect(res, '/05-papan-request.html');
 }
 
 async function handleLogout(req, res) {
@@ -453,13 +315,13 @@ async function seedAdmin() {
   if (!emailValue && !password) return;
   const email = normalizeEmail(emailValue);
   if (!email || passwordError(password)) {
-    throw new Error('Set both ADMIN_EMAIL and an ADMIN_PASSWORD of 12-72 UTF-8 bytes, or leave both empty.');
+    throw new Error('Set both ADMIN_EMAIL and an ADMIN_PASSWORD of at least 8 characters and at most 72 UTF-8 bytes, or leave both empty.');
   }
   const passwordHash = await bcrypt.hash(password, 12);
   await pool.query(
     `INSERT INTO users
-       (email, display_name, nama_lengkap, password_hash, email_verified, role, peran, status_akun)
-     VALUES ($1, 'Surpin Admin', 'Surpin Admin', $2, true, 'admin', 'admin', 'disetujui')
+       (email, display_name, nama_lengkap, password_hash, role, peran, status_akun)
+     VALUES ($1, 'Surpin Admin', 'Surpin Admin', $2, 'admin', 'admin', 'disetujui')
      ON CONFLICT (lower(email)) DO NOTHING`,
     [email, passwordHash],
   );
@@ -549,7 +411,6 @@ async function handleRequest(req, res) {
   }
   if (req.method === 'POST' && url.pathname === '/api/login') return handleLogin(req, res);
   if (req.method === 'POST' && url.pathname === '/api/register') return handleRegistration(req, res);
-  if (req.method === 'POST' && url.pathname === '/api/verify-email') return handleVerifyEmail(req, res);
   if (req.method === 'POST' && url.pathname === '/api/logout') return handleLogout(req, res);
   if (url.pathname.startsWith('/api/')) return sendText(res, 404, 'Not found.');
   return serveStatic(req, res, url);

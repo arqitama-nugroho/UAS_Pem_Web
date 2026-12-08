@@ -1,6 +1,4 @@
 /wireframe
 /example
-.env
-.env.*
-!.env.example
+/.env
 **/node_modules/

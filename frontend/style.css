@@ -1422,24 +1422,6 @@ textarea.form-control {
   margin: 12px 0;
 }
 
-.otp-inputs {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-  margin: 12px 0 18px;
-}
-
-.otp-inputs input {
-  width: 100%;
-  min-width: 0;
-  height: 48px;
-  text-align: center;
-  font-size: 18px;
-  font-weight: 700;
-  border: 1px solid var(--border-input);
-  border-radius: var(--radius-sm);
-}
-
 .status-row {
   display: flex;
   align-items: center;

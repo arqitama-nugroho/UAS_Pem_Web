@@ -30,22 +30,10 @@ async function initializeAuthForms() {
   if (!forms.length) return;
 
   const query = new URLSearchParams(window.location.search);
-  const registerStep = document.getElementById('register-step');
-  const otpStep = document.getElementById('otp-step');
-  const registrationTitle = document.getElementById('registration-title');
-  if (registerStep && otpStep && query.get('step') === 'verify') {
-    registerStep.hidden = true;
-    otpStep.hidden = false;
-    registrationTitle.textContent = 'Verifikasi email';
-  }
-
   const messages = {
     credentials: 'Email atau kata sandi tidak cocok.',
     rate: 'Terlalu banyak percobaan. Tunggu sebelum mencoba lagi.',
     register: 'Pendaftaran tidak dapat diselesaikan. Periksa data atau gunakan email lain.',
-    mail: 'Pengiriman kode belum tersedia. Hubungi pengelola untuk mengatur layanan email.',
-    expired: 'Sesi verifikasi berakhir. Silakan mulai pendaftaran kembali.',
-    otp: 'Kode OTP tidak cocok atau sudah kedaluwarsa.',
   };
   const error = query.get('error');
   if (error && messages[error]) setAuthMessage(messages[error]);

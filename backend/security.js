@@ -1,6 +1,7 @@
 'use strict';
 
 const { timingSafeEqual } = require('node:crypto');
+const loopbackHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 function normalizeEmail(value) {
   if (typeof value !== 'string') return null;
@@ -12,7 +13,7 @@ function normalizeEmail(value) {
 function passwordError(value) {
   if (typeof value !== 'string') return 'invalid';
   const bytes = Buffer.byteLength(value, 'utf8');
-  if (bytes < 12) return 'too_short';
+  if ([...value].length < 8) return 'too_short';
   if (bytes > 72) return 'too_long';
   return null;
 }
@@ -22,6 +23,33 @@ function safeEqual(left, right) {
   const leftBuffer = Buffer.from(left);
   const rightBuffer = Buffer.from(right);
   return leftBuffer.length === rightBuffer.length && timingSafeEqual(leftBuffer, rightBuffer);
+}
+
+function originIsValid(req, configuredOrigin, allowLoopbackAliases = false) {
+  if (typeof req.headers.origin !== 'string') return false;
+  let actual;
+  let configured;
+  try {
+    actual = new URL(req.headers.origin);
+    configured = new URL(configuredOrigin);
+  } catch {
+    return false;
+  }
+  if (actual.origin !== req.headers.origin) return false;
+
+  const exactOrigin = actual.origin === configured.origin;
+  const loopbackAlias = !exactOrigin
+    && allowLoopbackAliases
+    && configured.protocol === 'http:'
+    && actual.protocol === configured.protocol
+    && actual.port === configured.port
+    && loopbackHosts.has(configured.hostname)
+    && loopbackHosts.has(actual.hostname);
+  if (!exactOrigin && !loopbackAlias) return false;
+
+  const fetchSite = req.headers['sec-fetch-site'];
+  return !fetchSite || fetchSite === 'same-origin'
+    || (loopbackAlias && (fetchSite === 'same-site' || fetchSite === 'cross-site'));
 }
 
 function parseCookies(header) {
@@ -96,6 +124,7 @@ function createRateLimiter(limit, windowMs, now = Date.now) {
 module.exports = {
   createRateLimiter,
   normalizeEmail,
+  originIsValid,
   parseCookies,
   passwordError,
   readForm,
