@@ -28,3 +28,17 @@ The frontend port binds to loopback for local development; use `http://localhost
 - Identity-document intake is disabled. The UI does not collect NIK or identity-document uploads until secure storage and review are implemented.
 
 The rate limiter is process-local for this single-instance setup. Use a shared rate-limit store before scaling the frontend service horizontally.
+
+## Troubleshooting PostgreSQL authentication
+
+If frontend logs show PostgreSQL error `28P01`, the frontend's `POSTGRES_APP_PASSWORD` may not match the password stored for the database role. PostgreSQL initialization scripts run only when the data volume is first created, so changing `.env` later does not update an existing role.
+
+Keep the desired `POSTGRES_APP_PASSWORD` in `.env`, then refresh the database container's environment, synchronize the role, and recreate the frontend:
+
+```powershell
+docker compose up -d --force-recreate postgres
+docker compose exec -T postgres sh /docker-entrypoint-initdb.d/00-create-app-user.sh
+docker compose up -d --force-recreate frontend
+```
+
+The database may briefly report unhealthy until the role is synchronized. These commands preserve the database volume. Do not use `docker compose down -v` to resolve a password mismatch.
