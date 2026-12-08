@@ -23,36 +23,46 @@
         <div class="status-row"><span>3. Lengkapi identitas</span><span class="muted-copy">Aman dan terverifikasi</span></div>
       </section>
       <section class="card auth-card">
-        <h2>Buat akun baru</h2>
-        <form action="04-verifikasi-identitas.html">
-          <div class="form-group">
-            <label for="nama">Nama lengkap</label>
-            <input id="nama" name="nama" type="text" class="form-control" placeholder="Nama sesuai identitas" required>
-          </div>
-          <div class="form-group">
-            <label for="email-daftar">Email</label>
-            <input id="email-daftar" name="email" type="email" class="form-control" placeholder="nama@email.com" required>
-          </div>
-          <div class="form-row-2">
+        <h2 id="registration-title">Buat akun baru</h2>
+        <p id="auth-message" role="alert" aria-live="polite" hidden></p>
+        <section id="register-step">
+          <form id="register-form" data-auth-form method="post" action="/api/register">
+            <input type="hidden" name="_csrf" value="">
+            <div class="form-group">
+              <label for="nama">Nama lengkap</label>
+              <input id="nama" name="nama" type="text" class="form-control" minlength="2" maxlength="80" autocomplete="name" placeholder="Nama sesuai identitas" required>
+            </div>
+            <div class="form-group">
+              <label for="email-daftar">Email</label>
+              <input id="email-daftar" name="email" type="email" class="form-control" autocomplete="email" maxlength="254" placeholder="nama@email.com" required>
+            </div>
             <div class="form-group">
               <label for="password-baru">Kata sandi</label>
-              <input id="password-baru" name="password" type="password" class="form-control" minlength="8" required>
+              <input id="password-baru" name="password" type="password" class="form-control" minlength="12" maxlength="72" autocomplete="new-password" required>
+              <small class="muted-copy">Gunakan 12–72 karakter. Jangan gunakan kata sandi dari akun lain.</small>
             </div>
             <div class="form-group">
               <label for="password-ulang">Ulangi kata sandi</label>
-              <input id="password-ulang" name="password_confirmation" type="password" class="form-control" minlength="8" required>
+              <input id="password-ulang" name="password_confirmation" type="password" class="form-control" minlength="12" maxlength="72" autocomplete="new-password" required>
             </div>
-          </div>
-          <div class="form-group">
-            <label for="otp">Kode OTP</label>
-            <input id="otp" name="otp" type="text" class="form-control" inputmode="numeric" maxlength="6" placeholder="Masukkan 6 digit kode" required>
-            <small class="muted-copy">Kode verifikasi dikirim ke email yang didaftarkan.</small>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full">Verifikasi & lanjutkan</button>
-        </form>
+            <button type="submit" class="btn btn-primary btn-full">Kirim kode verifikasi</button>
+          </form>
+        </section>
+        <section id="otp-step" hidden>
+          <p class="muted-copy" style="margin-bottom:16px;">Masukkan kode 6 digit yang dikirim ke alamat email terdaftar. Kode berlaku selama 10 menit.</p>
+          <form id="otp-form" data-auth-form method="post" action="/api/verify-email">
+            <input type="hidden" name="_csrf" value="">
+            <div class="form-group">
+              <label for="otp">Kode OTP</label>
+              <input id="otp" name="otp" type="text" class="form-control" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" placeholder="Masukkan 6 digit kode" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Verifikasi & lanjutkan</button>
+          </form>
+        </section>
         <p class="auth-switch">Sudah punya akun? <a href="02-masuk.html">Masuk</a></p>
       </section>
     </div>
   </main>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -23,7 +23,9 @@
       </section>
       <section class="card auth-card">
         <h2>Masuk ke akun</h2>
-        <form action="05-papan-request.html">
+        <p id="auth-message" role="alert" aria-live="polite" hidden></p>
+        <form id="login-form" data-auth-form method="post" action="/api/login">
+          <input type="hidden" name="_csrf" value="">
           <div class="form-group">
             <label for="email">Email</label>
             <input id="email" name="email" type="email" class="form-control" placeholder="nama@email.com" required>
@@ -33,8 +35,7 @@
             <input id="password" name="password" type="password" class="form-control" placeholder="Masukkan kata sandi" required>
           </div>
           <div class="status-row">
-            <label><input type="checkbox" name="remember"> Ingat saya</label>
-            <a href="03-daftar-otp.html" class="text-link">Lupa kata sandi?</a>
+            <span class="muted-copy">Sesi aman berlaku selama 12 jam.</span>
           </div>
           <button type="submit" class="btn btn-primary btn-full" style="margin-top:18px;">Masuk</button>
         </form>
@@ -42,5 +43,6 @@
       </section>
     </div>
   </main>
+  <script src="app.js" defer></script>
 </body>
 </html>

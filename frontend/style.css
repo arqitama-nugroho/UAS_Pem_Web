@@ -1490,3 +1490,25 @@ textarea.form-control {
     gap: 8px;
   }
 }
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.admin-logout-form {
+  width: 100%;
+}
+
+.admin-logout-button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#auth-message {
+  margin-bottom: 16px;
+}
