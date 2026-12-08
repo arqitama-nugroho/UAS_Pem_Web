@@ -9,10 +9,9 @@ The browser only connects to the frontend. PostgreSQL is reachable only over the
 
 ## Run locally
 
-1. Copy the repository's `.env.example` template to `.env` (`Copy-Item .env.example .env` in PowerShell). `.env.example` is not ignored; only the local secrets file `.env` is ignored.
-2. Replace `POSTGRES_PASSWORD`, `POSTGRES_APP_PASSWORD`, and `APP_SECRET` with separate random values. Generate an app secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
-3. Optionally set `ADMIN_EMAIL` and a unique, strong `ADMIN_PASSWORD` for the first admin account.
-4. Run `docker compose up --build` and open `http://localhost:8080`.
+With Docker running, execute `bash setup.sh` from the repository. On Windows, use WSL or Git Bash with Docker Desktop. The script creates `.env` with fresh secrets if needed, synchronizes the database app role, builds and starts the services, then waits for both healthchecks. Open the ready URL it prints (by default, `http://localhost:8080`).
+
+The script preserves an existing `.env` and database volume. You can optionally set `ADMIN_EMAIL` and a unique, strong `ADMIN_PASSWORD` in `.env` before running it. `.env.example` is a public template; `.env` contains local secrets and should be kept private.
 
 On an empty PostgreSQL volume, `db/surpin.sql` initializes the application tables and sample content. Sample profiles are deliberately not login accounts; create accounts through the registration form. PostgreSQL initialization scripts run only once per data volume.
 
