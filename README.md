@@ -41,3 +41,5 @@ docker compose up -d --force-recreate frontend
 ```
 
 The database may briefly report unhealthy until the role is synchronized. These commands preserve the database volume. Do not use `docker compose down -v` to resolve a password mismatch.
+
+If frontend logs show PostgreSQL error `42P01` (a missing table), update the project files and run `bash setup.sh`. The setup script reapplies the idempotent schema and grants to repair an incomplete initialization without deleting the database volume.

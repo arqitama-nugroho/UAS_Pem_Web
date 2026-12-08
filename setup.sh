@@ -91,6 +91,12 @@ printf 'Synchronizing the application database role...\n'
 MSYS_NO_PATHCONV=1 docker compose exec -T postgres sh -c \
   'psql --set=ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --file /docker-entrypoint-initdb.d/00-create-app-user.sql'
 
+printf 'Applying the database schema and grants...\n'
+MSYS_NO_PATHCONV=1 docker compose exec -T postgres sh -c \
+  'psql --set=ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --file /docker-entrypoint-initdb.d/01-surpin.sql'
+MSYS_NO_PATHCONV=1 docker compose exec -T postgres sh -c \
+  'psql --set=ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --file /docker-entrypoint-initdb.d/02-grant-app-access.sql'
+
 printf 'Building and starting the frontend...\n'
 docker compose up --build -d frontend
 

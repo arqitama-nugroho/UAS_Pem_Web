@@ -392,7 +392,8 @@ async function handleRequest(req, res) {
   setSecurityHeaders(res);
   const url = new URL(req.url, appOrigin);
   if (req.method === 'GET' && url.pathname === '/health') {
-    await pool.query('SELECT 1');
+    await pool.query('SELECT 1 FROM users LIMIT 0');
+    await pool.query('SELECT 1 FROM auth_sessions LIMIT 0');
     return sendJson(res, 200, { status: 'ok' });
   }
   if (req.method === 'GET' && url.pathname === '/api/csrf') {
