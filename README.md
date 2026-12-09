@@ -7,6 +7,8 @@ Docker Compose runs exactly two services:
 
 The browser only connects to the frontend. PostgreSQL is reachable only over the private database network.
 
+`frontend/index.php` redirects to the homepage when used with a PHP-enabled web server. The Docker Compose setup uses the Node.js server, which continues to use `index.html` and does not expose PHP source files.
+
 ## Run locally
 
 With Docker running, execute `bash setup.sh` from the repository. In Windows PowerShell, run `bash .\setup.sh` using WSL or Git Bash with Docker Desktop available. Shell scripts are kept with LF line endings so Bash can run them on Windows. The script creates `.env` with fresh secrets if needed, synchronizes the database app role, builds and starts the services, then waits for both healthchecks. Open the ready URL it prints (by default, `http://localhost:8080`).

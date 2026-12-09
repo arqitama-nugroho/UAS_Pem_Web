@@ -359,6 +359,9 @@ async function serveStatic(req, res, url) {
     return sendText(res, 404, 'Not found.');
   }
   const canonicalPath = `/${relativePath}`;
+  if (path.extname(relativePath).toLowerCase() === '.php') {
+    return sendText(res, 404, 'Not found.');
+  }
   const filePath = path.resolve(staticRoot, relativePath);
   if (!filePath.startsWith(`${staticRoot}${path.sep}`)) {
     return sendText(res, 404, 'Not found.');
